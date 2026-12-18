@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: phagematch
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:phagematch_db}
+    username: ${POSTGRES_USER:phagematch}
+    password: ${POSTGRES_PASSWORD:change_me_postgres_password}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_DEFAULT_USER:phagematch}
+    password: ${RABBITMQ_DEFAULT_PASS:change_me_rabbitmq_password}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
