@@ -118,4 +118,8 @@ public class TherapyRequestJpaEntity {
     public RequestStatus getStatus() {
         return status;
     }
+
+    public void setStatus(RequestStatus status) {
+        this.status = status;
+    }
 }
