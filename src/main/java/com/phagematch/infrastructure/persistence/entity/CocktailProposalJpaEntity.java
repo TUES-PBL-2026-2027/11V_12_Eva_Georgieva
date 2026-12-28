@@ -96,4 +96,8 @@ public class CocktailProposalJpaEntity {
     public List<CocktailComponentJpaEntity> getComponents() {
         return components;
     }
+
+    public void setApproved(boolean approved) {
+        this.approved = approved;
+    }
 }

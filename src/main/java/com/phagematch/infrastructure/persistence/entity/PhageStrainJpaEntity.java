@@ -82,6 +82,26 @@ public class PhageStrainJpaEntity {
     protected PhageStrainJpaEntity() {
     }
 
+    /**
+     * Constructor for brand-new rows: leaves {@code version} null so Spring Data treats the
+     * entity as new (persist instead of merge); Hibernate initialises the version to 0 on insert.
+     */
+    public PhageStrainJpaEntity(
+        UUID id,
+        Instant createdAtUtc,
+        BiobankJpaEntity biobank,
+        String strainCode,
+        String targetSpecies,
+        PhageLifecycleType lifecycleType,
+        boolean hasToxinGenes,
+        int availableVials,
+        Instant expirationDateUtc,
+        GenomicSequenceJpaEntity genomicSequence
+    ) {
+        this(id, createdAtUtc, biobank, strainCode, targetSpecies, lifecycleType,
+            hasToxinGenes, availableVials, expirationDateUtc, genomicSequence, null);
+    }
+
     public PhageStrainJpaEntity(
         UUID id,
         Instant createdAtUtc,
@@ -150,5 +170,9 @@ public class PhageStrainJpaEntity {
 
     public Long getVersion() {
         return version;
+    }
+
+    public void setAvailableVials(int availableVials) {
+        this.availableVials = availableVials;
     }
 }
